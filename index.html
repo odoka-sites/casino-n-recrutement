@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark only">
+<meta name="supported-color-schemes" content="dark">
+<title>Casino Palmer - Recrutement et formation</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="marble" aria-hidden="true">
+  <svg class="coarse" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <filter id="veinA" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0011 0.0042" numOctaves="3" seed="23" result="t"/>
+      <feColorMatrix in="t" type="matrix"
+        values="0 0 0 0 0.80  0 0 0 0 0.67  0 0 0 0 0.40  1 0 0 0 0" result="c"/>
+      <feComponentTransfer in="c" result="v">
+        <feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0.08 1 0.08 0 0 0 0 0 0 0 0 0 0"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="v" stdDeviation="0.2"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#veinA)"/>
+  </svg>
+  <svg class="fine" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="position:absolute;inset:0">
+    <filter id="veinB" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0026 0.0105" numOctaves="3" seed="7" result="t"/>
+      <feColorMatrix in="t" type="matrix"
+        values="0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0 0.60  1 0 0 0 0" result="c"/>
+      <feComponentTransfer in="c" result="v">
+        <feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0.04 1 0.04 0 0 0 0 0 0 0 0 0 0"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="v" stdDeviation="0.12"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#veinB)"/>
+  </svg>
+</div>
+
+<div class="shell">
+
+<nav>
+  <div class="nav-logo"><a href="index.html">Casino <span>Palmer</span></a></div>
+  <div class="nav-links">
+    <a class="nav-btn active" href="index.html">Accueil</a>
+    <a class="nav-btn" href="manuel.html">Manuel du personnel</a>
+    <a class="nav-btn" href="direction.html">Guide de la direction</a>
+  </div>
+</nav>
+
+<div class="page-header" style="margin-top:0">
+  <div class="page-header-inner">
+    <div class="page-header-eye">Le personnel</div>
+    <h2>Recrutement <em>et formation</em></h2>
+    <div class="flourish"><i></i><b></b><i></i></div>
+    <p>Comment on entre au Casino Palmer, ce qu'on y apprend avant de travailler en salle,
+      et comment la direction conduit les entretiens et les formations.</p>
+  </div>
+</div>
+
+<div class="deco-band">
+  <div class="deco-band-inner">
+    <span><em>&#9670;</em> Recrutement</span>
+    <span><em>&#9670;</em> Entretien</span>
+    <span><em>&#9670;</em> Mises en situation</span>
+    <span><em>&#9670;</em> Formation</span>
+    <span><em>&#9670;</em> Période d'essai</span>
+  </div>
+  <div class="deco-band-inner">
+    <span><em>&#9670;</em> Recrutement</span>
+    <span><em>&#9670;</em> Entretien</span>
+    <span><em>&#9670;</em> Mises en situation</span>
+    <span><em>&#9670;</em> Formation</span>
+    <span><em>&#9670;</em> Période d'essai</span>
+  </div>
+</div>
+
+<div class="section section-narrow anim">
+  <div class="section-eyebrow">Composition</div>
+  <div class="section-deco-line"></div>
+  <h2 class="section-title">Deux documents</h2>
+  <p>Le premier dit ce que le casino attend, et se remet à chaque employé. Le second dit comment
+    la direction s'y prend, et reste entre ses mains. Les deux se répondent : chaque partie de l'un
+    renvoie à la partie correspondante de l'autre.</p>
+
+  <div class="portals">
+    <a class="portal" href="manuel.html">
+      <div class="p-eye">Pour le personnel</div>
+      <div class="p-title">Manuel du personnel</div>
+      <ul>
+        <li>Le principe du recrutement</li>
+        <li>Ce qu'on attend d'un candidat</li>
+        <li>Le parcours d'une embauche</li>
+        <li>La période d'essai</li>
+        <li>Le programme de formation</li>
+        <li>Le règlement intérieur</li>
+      </ul>
+      <div class="p-more">Ouvrir le manuel &#8594;</div>
+    </a>
+    <a class="portal" href="direction.html">
+      <div class="p-eye">Réservé à la direction</div>
+      <div class="p-title">Guide de la direction</div>
+      <ul>
+        <li>Conduire un entretien</li>
+        <li>Les scènes d'entretien, pour un candidat</li>
+        <li>Les scènes de formation, pour un employé</li>
+        <li>Animer la formation</li>
+        <li>Conduire la période d'essai</li>
+        <li>Le relevé des heures</li>
+      </ul>
+      <div class="p-more">Ouvrir le guide &#8594;</div>
+    </a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section section-narrow anim">
+  <div class="section-eyebrow">Méthode</div>
+  <div class="section-deco-line"></div>
+  <h2 class="section-title">Ce qui nous guide</h2>
+  <p>On ne recrute pas un parcours, on recrute une attitude. Un casino n'a pas besoin de gens
+    impressionnants, il a besoin de gens qui ne se laissent pas impressionner. Quelqu'un qui garde
+    la même voix quand le ton monte vaut mieux qu'un colosse qui se braque.</p>
+  <p>C'est pour cela que la décision ne se prend pas sur l'entretien mais sur les mises en
+    situation. Un candidat peut très bien parler et céder devant le premier client insistant.
+    On le met donc face à un client difficile, joué par l'un de nous, et on regarde ce qu'il fait.
+    Ces scènes-là ne demandent jamais de connaître le casino : quand une règle est nécessaire, on
+    la lui donne avant de commencer. Personne n'est jugé sur ce qu'on ne lui a pas appris.</p>
+  <p>La formation suit le même principe, avec ses propres scènes, celles qui supposent le
+    règlement connu. On montre une fois, il refait devant nous, puis il le fait seul pendant qu'on
+    regarde sans intervenir. Rien ne s'apprend par coeur : le règlement intérieur se relit autant
+    qu'on veut, et ce qui se valide se valide debout, face à quelqu'un. Tant qu'un employé n'est
+    pas confirmé, il travaille en binôme et ne tient jamais l'entrée seul.</p>
+
+  <div class="proposal">
+    <span class="p-tag">Une précision</span>
+    <p>Le guide de la direction ne se communique pas au personnel. Il contient ce que nous observons
+      chez un candidat pendant un entretien et pendant les mises en situation. Quelqu'un qui l'a lu
+      avant de se présenter a déjà les réponses, et l'exercice ne vaut plus rien.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="flourish" style="margin-bottom:14px"><i></i><b></b><i></i></div>
+  <strong>Casino Palmer</strong><br>
+  Recrutement et formation du personnel. Documents internes.
+</footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.anim').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

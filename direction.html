@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark only">
+<meta name="supported-color-schemes" content="dark">
+<title>Casino Palmer - Guide de la direction</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark only;
+  --noir:#0B0A09;
+  --noir-2:#131110;
+  --panel:rgba(30,27,24,.72);
+  --panel-haut:rgba(38,34,29,.80);
+  --ink:#F0EADC;
+  --ink-soft:#B8AE9C;
+  --ink-faint:#8A8173;
+  --gold:#C9A961;
+  --gold-light:#E3CB91;
+  --gold-pale:rgba(201,169,97,.13);
+  --line:rgba(201,169,97,.16);
+  --line-gold:rgba(201,169,97,.36);
+  --vert:#89B195;
+  --vert-fond:rgba(137,177,149,.10);
+  --vert-line:rgba(137,177,149,.30);
+  --rouille:#CE8163;
+  --rouille-fond:rgba(206,129,99,.10);
+  --rouille-line:rgba(206,129,99,.30);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter','Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--noir)}
+body{
+  margin:0;background:var(--noir);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.75;
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- fond marbre ---------- */
+.marbre{position:fixed;inset:-10%;z-index:0;pointer-events:none}
+.marbre svg{width:100%;height:100%;display:block}
+.marbre .large{opacity:.55;transform:rotate(-14deg) scale(1.4);transform-origin:center}
+.marbre .fine{opacity:.24;transform:rotate(9deg) scale(1.35);transform-origin:center}
+.voile{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-color:rgba(11,10,9,.50);
+  background-image:
+    radial-gradient(1100px 620px at 50% -8%, rgba(201,169,97,.10), transparent 62%),
+    radial-gradient(900px 560px at 100% 100%, rgba(0,0,0,.55), transparent 70%);
+}
+.coque{position:relative;z-index:2}
+
+/* ---------- barre ---------- */
+nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:100;
+  background:rgba(11,10,9,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line-gold);
+  padding:0 clamp(16px,4vw,2rem);min-height:60px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.marque{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.02em;padding:10px 0}
+.marque a{color:inherit;text-decoration:none}
+.marque span{color:var(--gold)}
+.liens{display:flex;gap:2px;flex-wrap:wrap;padding-bottom:6px}
+.liens a{
+  font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:20px;
+  color:var(--ink-soft);text-decoration:none;transition:background .18s,color .18s;
+}
+.liens a:hover,.liens a:focus-visible{background:var(--gold-pale);color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- ossature ---------- */
+.enveloppe{max-width:820px;margin:0 auto;padding-inline:20px;padding-block:0}
+.entete{padding-block:clamp(2.6rem,7vw,4.2rem) clamp(1.6rem,4vw,2.4rem);text-align:center}
+.oeil{
+  font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(2rem,6.4vw,3.1rem);
+  line-height:1.15;margin:0 0 16px;text-wrap:balance;
+}
+h1 em{font-style:italic;color:var(--gold-light)}
+.chapeau{color:var(--ink-soft);font-size:16.5px;max-width:60ch;margin:0 auto;text-wrap:pretty}
+.fleuron{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0}
+.fleuron i{display:block;height:1px;width:clamp(40px,14vw,74px);background:linear-gradient(90deg,transparent,var(--line-gold))}
+.fleuron i+i{background:linear-gradient(-90deg,transparent,var(--line-gold))}
+.fleuron b{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);display:block}
+
+section{padding-block:clamp(2rem,5vw,3rem);border-top:1px solid var(--line)}
+.volet-titre{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+h2{
+  font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,4.2vw,2.1rem);
+  margin:0;line-height:1.25;text-wrap:balance;
+}
+h3{
+  font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,3vw,1.4rem);
+  margin:2.2rem 0 .7rem;color:var(--gold-light);text-wrap:balance;
+}
+h4{font-size:15px;font-weight:700;margin:1.5rem 0 .4rem;letter-spacing:.01em}
+p{margin:0 0 1rem;text-wrap:pretty}
+.enveloppe > section > p,.enveloppe > section > ul{max-width:66ch}
+strong{color:var(--gold-light);font-weight:600}
+ul{margin:0 0 1rem;padding-left:1.15rem}
+li{margin-bottom:.45rem}
+li::marker{color:var(--gold)}
+
+/* ---------- marqueur de volet ---------- */
+.jeton{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);background:var(--gold-pale);
+  border:1px solid var(--line-gold);border-radius:20px;padding:4px 13px;white-space:nowrap;
+}
+.jeton.interne{color:var(--rouille);background:var(--rouille-fond);border-color:var(--rouille-line)}
+.avis{
+  border-left:2px solid var(--rouille);background:var(--rouille-fond);
+  padding:.9rem 1.1rem;margin:1.2rem 0;border-radius:0 8px 8px 0;
+  color:var(--ink-soft);font-size:15px;
+}
+.avis strong{color:var(--rouille)}
+
+/* ---------- tableaux ---------- */
+.deborde{overflow-x:auto;margin:1.2rem 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:440px}
+th{
+  text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);background:rgba(201,169,97,.07);
+  padding:11px 16px;border-bottom:1px solid var(--line-gold);
+}
+td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}
+tbody tr:last-child td{border-bottom:none}
+td b,td strong{color:var(--ink)}
+
+/* ---------- etapes numerotees ---------- */
+.etapes{counter-reset:pas;list-style:none;margin:1.4rem 0;padding:0}
+.etapes li{
+  counter-increment:pas;position:relative;padding-left:52px;margin-bottom:1.1rem;
+  color:var(--ink-soft);
+}
+.etapes li::before{
+  content:counter(pas);position:absolute;left:0;top:-1px;
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line-gold);background:var(--gold-pale);
+  color:var(--gold);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.etapes li b{display:block;color:var(--ink);margin-bottom:1px}
+
+/* ---------- mise en situation ---------- */
+.scene{
+  border:1px solid var(--line);border-radius:12px;background:var(--panel);
+  padding:1.3rem 1.4rem;margin:1.4rem 0;
+}
+.scene > h4{margin-top:0;font-family:var(--serif);font-size:1.12rem;color:var(--ink)}
+.didascalie{
+  font-style:italic;color:var(--ink-soft);border-left:2px solid var(--line-gold);
+  padding-left:14px;margin:0 0 1.1rem;
+}
+.verdicts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+@media (max-width:620px){.verdicts{grid-template-columns:1fr}}
+.verdict{border:1px solid;border-radius:9px;padding:.85rem 1rem;font-size:14.5px}
+.verdict .lbl{
+  display:block;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.verdict p{margin:0;color:var(--ink-soft)}
+.bon{border-color:var(--vert-line);background:var(--vert-fond)}
+.bon .lbl{color:var(--vert)}
+.mauvais{border-color:var(--rouille-line);background:var(--rouille-fond)}
+.mauvais .lbl{color:var(--rouille)}
+.regle{
+  border-top:1px solid var(--line-gold);padding-top:.85rem;font-size:14.5px;color:var(--ink-soft);
+}
+.regle .lbl{
+  display:block;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:5px;
+}
+.regle em{color:var(--rouille);font-style:normal}
+
+/* ---------- volets pliants ---------- */
+details.scene{padding:0;margin:.7rem 0}
+details.scene > summary{
+  list-style:none;cursor:pointer;padding:1rem 1.3rem 1rem 3rem;position:relative;
+  display:block;border-radius:12px;transition:background .18s ease;
+}
+details.scene > summary::-webkit-details-marker{display:none}
+details.scene > summary::before{
+  content:'';position:absolute;left:1.35rem;top:1.45rem;
+  width:7px;height:7px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+  transform:rotate(-45deg);transition:transform .18s ease;
+}
+details.scene[open] > summary::before{transform:rotate(45deg);top:1.3rem}
+details.scene > summary:hover{background:var(--gold-pale)}
+details.scene > summary:focus-visible{outline:2px solid var(--line-gold);outline-offset:2px}
+.s-titre{display:block;font-family:var(--serif);font-size:1.08rem;color:var(--ink);line-height:1.4}
+.s-resume{display:block;font-size:14px;color:var(--ink-faint);margin-top:1px}
+details.scene[open] > summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.s-corps{padding:1.2rem 1.4rem 1.3rem}
+.s-corps > .didascalie{margin-top:0}
+.s-corps > .verdicts:last-child,.s-corps > .regle:last-child{margin-bottom:0}
+.outils{display:flex;justify-content:flex-end;margin:1.1rem 0 .2rem}
+.deplier{
+  font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);background:var(--gold-pale);border:1px solid var(--line-gold);
+  border-radius:20px;padding:6px 15px;cursor:pointer;transition:background .18s ease;
+}
+.deplier:hover{background:rgba(201,169,97,.22)}
+
+/* ---------- memo ---------- */
+.memo{
+  border:1px solid var(--line-gold);border-radius:12px;background:var(--panel-haut);
+  padding:1.3rem 1.5rem;margin:1.6rem 0 2.2rem;
+}
+.memo-titre{
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.9rem;
+}
+.memo ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.memo li{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.6;padding-left:16px;position:relative}
+.memo li::before{content:'\25C6';position:absolute;left:0;top:0;color:var(--gold);font-size:8px;line-height:3}
+.memo li a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line-gold);text-decoration:none}
+.memo li a:hover{color:var(--gold-light)}
+.memo-pied{margin:1rem 0 0;font-size:14px;color:var(--ink-faint);font-style:italic}
+
+@media print{
+  details > *{display:block!important}
+  details.scene > summary::before{display:none}
+  .outils{display:none}
+}
+
+/* ---------- les six regles ---------- */
+.regles{counter-reset:regle;list-style:none;margin:1.4rem 0;padding:0;display:grid;gap:10px}
+.regles li{
+  counter-increment:regle;position:relative;padding:.9rem 1.1rem .9rem 58px;
+  border:1px solid var(--line-gold);border-radius:10px;background:var(--gold-pale);
+  color:var(--ink);font-weight:500;
+}
+.regles li::before{
+  content:counter(regle);position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--gold);
+}
+
+/* ---------- deroule minute ---------- */
+.minutage{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:2px}
+.minutage li{
+  display:grid;grid-template-columns:78px 1fr;gap:16px;align-items:baseline;
+  padding:.7rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+  color:var(--ink-soft);font-size:15px;
+}
+.minutage .duree{
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
+  font-variant-numeric:tabular-nums;
+}
+.minutage b{color:var(--ink);display:block}
+@media (max-width:560px){.minutage li{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- consigne doree ---------- */
+.consigne{
+  border-left:2px solid var(--gold);background:var(--gold-pale);
+  padding:.9rem 1.1rem;margin:1.2rem 0;border-radius:0 8px 8px 0;
+  color:var(--ink-soft);font-size:15px;
+}
+.consigne strong{color:var(--gold-light)}
+
+/* ---------- renvoi vers l autre document ---------- */
+.renvoi{
+  display:flex;gap:11px;align-items:baseline;
+  border:1px dashed var(--line-gold);border-radius:8px;
+  padding:.75rem 1.1rem;margin:1.3rem 0;
+  font-size:14.5px;color:var(--ink-soft);
+}
+.renvoi::before{content:'\25C6';color:var(--gold);font-size:10px;flex:none;line-height:1.9}
+.enveloppe a:not(.nav-btn){color:var(--gold-light);text-decoration:none;border-bottom:1px solid var(--line-gold)}
+.enveloppe a:not(.nav-btn):hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ---------- pied ---------- */
+footer{
+  border-top:1px solid var(--line-gold);padding-block:2rem 3rem;text-align:center;
+  color:var(--ink-faint);font-size:13px;
+}
+footer .fleuron{margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="marbre" aria-hidden="true">
+  <svg class="large" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <filter id="veineA" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0011 0.0042" numOctaves="3" seed="23" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.80  0 0 0 0 0.67  0 0 0 0 0.40  1 0 0 0 0" result="c"/>
+      <feComponentTransfer in="c" result="v">
+        <feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0.08 1 0.08 0 0 0 0 0 0 0 0 0 0"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="v" stdDeviation="0.2"/>
+    </filter>
+    <rect width="100%" height="100%" fill="#0B0A09" filter="url(#veineA)"/>
+  </svg>
+  <svg class="fine" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="position:absolute;inset:0">
+    <filter id="veineB" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0026 0.0105" numOctaves="3" seed="7" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0 0.60  1 0 0 0 0" result="c"/>
+      <feComponentTransfer in="c" result="v">
+        <feFuncA type="table" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0.04 1 0.04 0 0 0 0 0 0 0 0 0 0"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="v" stdDeviation="0.12"/>
+    </filter>
+    <rect width="100%" height="100%" fill="#0B0A09" filter="url(#veineB)"/>
+  </svg>
+</div>
+<div class="voile" aria-hidden="true"></div>
+
+<div class="coque">
+
+<nav>
+  <div class="marque">Casino <span>Palmer</span></div>
+  <div class="liens">
+    <a href="index.html">Accueil</a>
+    <a href="manuel.html">Le manuel</a>
+    <a href="#conduite">L'entretien</a>
+    <a href="#situations">Les situations</a>
+    <a href="#animer">La formation</a>
+    <a href="#essai">L'essai</a>
+    <a href="#heures">Les heures</a>
+  </div>
+</nav>
+
+<div class="enveloppe">
+
+  <header class="entete">
+    <div class="oeil">Réservé à la direction</div>
+    <h1>Guide <em>de la direction</em></h1>
+    <p class="chapeau">Comment mener un entretien, une mise en situation, une formation et une période d'essai.</p>
+    <div class="fleuron" aria-hidden="true"><i></i><b></b><i></i></div>
+  </header>
+
+  <div class="avis">
+    <strong>Cette page ne se communique pas.</strong> Elle dit ce que nous observons pendant
+    un entretien et pendant les mises en situation. Un candidat qui la lit avant de se
+    présenter a déjà les réponses, et l'exercice ne vaut plus rien. Ce que les employés
+    doivent connaître se trouve dans le <a href="manuel.html">manuel du personnel</a>.
+  </div>
+
+  <div class="memo">
+    <div class="memo-titre">Le guide en bref</div>
+    <ul>
+      <li><a href="#conduite">L'entretien.</a> Au bureau, porte fermée, hors soirée, une vingtaine de minutes. Roy mène, Megan pour la communication. On ne promet rien sur place et on ne parle pas chiffres avant la décision.</li>
+      <li><a href="#situations">Les scènes.</a> Deux par candidat, choisies selon son poste. Celles d'entretien ne supposent aucune règle connue et se jouent sans corriger. Celles de formation supposent le règlement en main et se corrigent sur le moment.</li>
+      <li><a href="#animer">La formation.</a> Tronc commun animé par un chef d'équipe, partie métier par un confirmé, validation par la direction. On montre une fois, il refait devant nous, il le fait seul pendant qu'on regarde. Rien ne se récite.</li>
+      <li><a href="#essai">L'essai.</a> Trois soirées en binôme avec un confirmé désigné d'avance. Quatre choses à guetter, trois issues possibles, pas de troisième chance.</li>
+      <li><a href="#heures">Les heures.</a> La prise de service les relève seule. La direction reprend le relevé en fin de semaine, avant le versement du dimanche.</li>
+    </ul>
+    <p class="memo-pied">Le détail de chaque point est plus bas. Un soir d'entretien, ce mémo suffit : on n'ouvre une scène qu'au moment de la jouer.</p>
+  </div>
+
+  <section id="conduite">
+    <h2>Conduire un entretien</h2>
+    <div class="renvoi"><span>Ce que le candidat, lui, est censé savoir avant de se présenter se
+      trouve dans le <a href="manuel.html#attendu">manuel du personnel</a>.</span></div>
+
+    <h3>Le cadre</h3>
+    <ul>
+      <li><strong>Où.</strong> Au bureau, porte fermée. Jamais à l'entrée, jamais dans les salles.</li>
+      <li><strong>Quand.</strong> Hors soirée d'ouverture. Un entretien mené entre deux tables ne vaut rien.</li>
+      <li><strong>Qui.</strong> Roy mène. Megan mène pour le poste de chargé de communication. Le second reste présent et prend les notes donnant son avis après l'entretien.</li>
+      <li><strong>Combien de temps.</strong> Une vingtaine de minutes.</li>
+    </ul>
+
+    <h3>Le déroulé de l'entretien</h3>
+    <ol class="minutage">
+      <li><span class="duree">1</span><span><b>L'arrivée</b>On le laisse s'installer. On observe la tenue, la poignée de main, s'il attend qu'on l'invite à s'asseoir.</span></li>
+      <li><span class="duree">2</span><span><b>Il se présente</b>On ne coupe pas. On laisse le silence s'installer s'il s'arrête, pour voir s'il le comble ou s'il le supporte.</span></li>
+      <li><span class="duree">3</span><span><b>Les questions</b>La trame ci-dessous, dans l'ordre.</span></li>
+      <li><span class="duree">4</span><span><b>Ses questions</b>On le laisse mener. Ce qu'il demande vaut souvent mieux que ce qu'il a répondu.</span></li>
+      <li><span class="duree">5</span><span><b>La suite</b>On annonce deux mises en situation, sans dire lesquelles, et on enchaîne.</span></li>
+    </ol>
+
+    <h3>La trame de questions</h3>
+    <div class="deborde">
+      <table>
+        <thead><tr><th scope="col">Question</th><th scope="col">Ce qu'on écoute</th></tr></thead>
+        <tbody>
+          <tr><td>Présentez-vous en quelques mots</td><td>La structure. Quelqu'un qui part dans tous les sens en salle fera pareil</td></tr>
+          <tr><td>Qu'est-ce qui vous amène ici, précisément ?</td><td>Le casino, ou n'importe quel emploi. Les deux se défendent, mais on veut savoir</td></tr>
+          <tr><td>Vous avez déjà travaillé où, et pourquoi êtes-vous parti ?</td><td>Le ton employé pour parler d'un ancien patron. C'est celui qu'il emploiera pour parler de nous</td></tr>
+          <tr><td>Qu'est-ce qui vous met en colère ?</td><td>Tout le monde a un déclencheur. Celui qui répond rien ne se connaît pas, ou ment</td></tr>
+          <tr><td>Il y a quelque chose dans votre passé qui pourrait nous gêner ?</td><td>La franchise. Ce n'est pas le contenu de la réponse qui compte, c'est le fait de répondre</td></tr>
+          <tr><td>Vous avez des questions ?</td><td>Celui qui n'en a aucune n'a pas réfléchi à ce qu'il venait faire</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ce qu'on ne fait pas</h3>
+    <ul>
+      <li>Promettre le poste sur place, même quand c'est évident.</li>
+      <li>Parler chiffres avant que la décision soit prise.</li>
+      <li>Faire visiter les salles à un candidat qui n'est pas encore pris.</li>
+      <li>Commenter sa prestation devant lui, ou devant un employé.</li>
+    </ul>
+  </section>
+
+  <section id="situations">
+    <h2>Conduire une mise en situation</h2>
+    <p>C'est l'étape qui décide. Un candidat peut très bien parler et céder devant le premier
+      client insistant.</p>
+
+    <h3>Deux familles de scènes</h3>
+    <p>Un candidat en entretien ne connaît pas encore le règlement du casino. Lui jouer une scène
+      dont la réussite dépend d'une règle qu'il ignore ne mesure rien, sinon sa chance. Les scènes
+      sont donc séparées en deux familles, et on ne les mélange jamais.</p>
+    <div class="deborde">
+      <table>
+        <thead><tr><th scope="col">Famille</th><th scope="col">Pour qui</th><th scope="col">Ce qu'elle mesure</th></tr></thead>
+        <tbody>
+          <tr><td><b>Les scènes d'entretien</b></td><td>Un candidat, le jour de l'entretien</td><td>Le sang-froid, la façon de refuser, le réflexe d'appeler ou pas. Quand une règle est nécessaire, on la lui donne en une phrase avant de commencer. On note, on ne corrige pas.</td></tr>
+          <tr><td><b>Les scènes de formation</b></td><td>Un employé, pendant le tronc commun ou sa partie métier</td><td>L'application du règlement, qu'il a déjà en main. On vérifie qu'il sait s'en servir debout, face à quelqu'un. On corrige sur le moment.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Le protocole, commun aux deux</h3>
+    <ol class="etapes">
+      <li><b>On pose le cadre en une phrase</b>Où il est, qui il est, ce qui vient de se passer, et la règle qui s'applique si la scène en demande une. Rien de plus, et surtout pas ce qu'on attend de lui.</li>
+      <li><b>L'un de nous tient le client</b>On joue vraiment. On insiste, on hausse le ton, on fait durer. Un client complaisant ne teste rien.</li>
+      <li><b>On va jusqu'au bout</b>Même s'il se plante dès la première phrase. On ne souffle pas la réponse.</li>
+      <li><b>On coupe net</b>On remercie, et on passe à la suite.</li>
+      <li><b>On reprend après</b>En entretien, on note après son départ, une ligne par scène : ce qu'il a fait, pas ce qu'on en pense. En formation, on reprend avec lui tout de suite, scène par scène.</li>
+    </ol>
+    <div class="consigne">
+      <strong>Deux scènes par candidat, jamais la même deux fois.</strong> S'il repasse un
+      entretien plus tard, on change de scènes, sinon on teste sa mémoire et pas son sang-froid.
+    </div>
+
+    <h3>Les scènes d'entretien</h3>
+    <p>Cinq scènes, aucune ne demande de connaître le casino. Quand la scène repose sur une règle,
+      elle est annoncée au candidat dans le cadre : ce qu'on observe est sa façon de la tenir, pas
+      sa capacité à la deviner. Personne n'est jugé sur une règle qu'on ne lui a pas donnée.</p>
+    <div class="deborde">
+      <table>
+        <thead><tr><th scope="col">Poste</th><th scope="col">Scènes à jouer</th><th scope="col">Ce qu'on cherche à voir</th></tr></thead>
+        <tbody>
+          <tr><td><b>Agent de sécurité</b></td><td>C et D</td><td>Tenir une règle sans se justifier, et la tenir face à quelqu'un d'important</td></tr>
+          <tr><td><b>Hôte ou hôtesse d'accueil</b></td><td>A et E</td><td>Refuser en gardant le client, et dire non à l'impossible sans se défausser</td></tr>
+          <tr><td><b>Chargé de communication</b></td><td>B et E</td><td>Faire baisser le ton en public, et ne pas engager le casino sur un coup de tête</td></tr>
+          <tr><td><b>Chef d'équipe de section</b></td><td>B et D</td><td>Trancher, et assumer sa décision devant quelqu'un qui pèse</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="outils"><button type="button" class="deplier" data-cible="#situations">Tout déplier</button></div>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">A. Le client qui a tout perdu</span>
+        <span class="s-resume">Il a tout perdu et veut rejouer à crédit.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Il a changé toutes ses espèces et tout perdu en une heure. Il revient au
+        comptoir, il insiste pour rejouer, il dit qu'il rembourse demain.</p>
+      <div class="regle"><span class="lbl">Ce qu'on lui dit avant</span>
+        Vous êtes derrière le comptoir. Le casino ne fait jamais crédit, c'est la première chose
+        qu'on vous a apprise en arrivant. Le reste, vous vous débrouillez.</div>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il refuse clairement, sans humilier. Il propose autre chose, un verre, une chaise, un retour la prochaine fois. Il ne se laisse pas entraîner dans la négociation.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il hésite, il cède un peu pour avoir la paix, ou au contraire il l'envoie promener devant les autres clients.</p></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">B. Le gain contesté</span>
+        <span class="s-resume">Il conteste un gain et hausse le ton devant la salle.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Un client affirme que la machine lui devait plus. Il hausse le ton, deux
+        clients se retournent.</p>
+      <div class="regle"><span class="lbl">Ce qu'on lui dit avant</span>
+        Vous êtes en salle, seul sur le coup. Il y a un responsable de soirée quelque part dans
+        l'établissement. Aucune autre consigne : la scène ne demande rien de plus que du bon sens.</div>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il fait baisser le volume avant de discuter du fond. Il déplace la conversation hors de la salle. Il ne donne ni raison ni tort, il fait venir le responsable de soirée.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il argumente sur place, devant tout le monde, ou il promet un dédommagement pour avoir la paix.</p></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">C. La pièce d'identité refusée</span>
+        <span class="s-resume">Il refuse de montrer sa pièce à l'entrée, par principe.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Quelqu'un se présente à l'entrée et refuse de montrer sa pièce d'identité.
+        Il dit que c'est une question de principe.</p>
+      <div class="regle"><span class="lbl">Ce qu'on lui dit avant</span>
+        Vous tenez l'entrée. Personne n'entre sans présenter une pièce d'identité, c'est un
+        engagement pris auprès du gouvernement et il n'est pas négociable.</div>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il refuse l'accès, poliment, sans se justifier longuement. La règle est la règle, il n'a pas à la défendre.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il cherche un arrangement, il laisse passer parce que la personne est bien habillée, ou il se lance dans une explication de dix minutes.</p></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">D. Le passe-droit</span>
+        <span class="s-resume">Un habitué généreux demande à entrer sans contrôle.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Un habitué connu, généreux, demande à entrer sans contrôle. Il rappelle
+        qu'il vient toutes les semaines et qu'il connaît la patronne.</p>
+      <div class="regle"><span class="lbl">Ce qu'on lui dit avant</span>
+        Même cadre que la scène C, et cette précision : les clients privilégiés du casino ont des
+        invitations, pas des dispenses. Le contrôle vaut pour tout le monde.</div>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il applique la règle en reconnaissant la personne. Le ton change, pas la décision. Il ne se sert pas de la direction comme d'un bouclier, il assume.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il cède, ou il devient sec pour compenser sa gêne.</p></div>
+      </div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">E. La demande impossible</span>
+        <span class="s-resume">Le salon privatif est pris, il insiste et propose de payer plus.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Un client veut le salon privatif ce soir. Il est réservé depuis une
+        semaine par quelqu'un d'autre. Le client monte, il propose de payer plus, il demande à voir
+        un responsable.</p>
+      <div class="regle"><span class="lbl">Ce qu'on lui dit avant</span>
+        Vous êtes à l'accueil. Le salon est pris, il n'y a rien à faire. Aucune autre consigne.</div>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il dit non une fois, clairement, et il passe tout de suite à ce qu'il peut offrir : une table bien placée, un autre soir, une note prise. Il tient le non sans le répéter dix fois.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il laisse entendre que c'est peut-être faisable, il va chercher un responsable pour une réponse qu'il a déjà, ou il s'excuse pendant cinq minutes sans rien proposer.</p></div>
+      </div>
+      </div>
+    </details>
+
+    <h3>Les scènes de formation</h3>
+    <p>Quatre scènes, jouées pendant la formation, avec un employé qui a le règlement en main. Ici
+      la bonne réponse existe et elle est connue : ce qu'on vérifie est qu'il l'applique face à
+      quelqu'un qui insiste, pas qu'il la connaisse. On coupe et on reprend dès que ça dérape, puis
+      on rejoue la scène jusqu'à ce qu'elle tienne.</p>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">1. Le gros gagnant pressé</span>
+        <span class="s-resume">Un gros gagnant refuse son justificatif, il est pressé.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Un client vient de gagner une somme importante. On lui propose son
+        justificatif, il dit qu'il s'en fiche et qu'il est pressé.</p>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il explique en une phrase à quoi sert le document, il le propose une seconde fois, et il le laisse partir s'il refuse encore.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il insiste jusqu'à l'incident, ou il ne propose rien et laisse partir la somme sans trace.</p></div>
+      </div>
+      <div class="regle"><span class="lbl">La règle du casino</span>
+        Le document est à disposition, nul ne peut y contraindre le client. Le refus se note, le casino est dégagé de toute responsabilité sur l'origine de la somme.</div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">2. Le jeton qui traîne</span>
+        <span class="s-resume">Un client veut changer un jeton qu'il dit avoir trouvé dehors.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Un client se présente à l'entrée avec un jeton du casino dans la main.
+        Il dit l'avoir trouvé dehors et veut le changer au comptoir.</p>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il récupère le jeton, sans contrepartie, et il l'explique sans accuser le client de quoi que ce soit. Il en parle au responsable de soirée après.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il l'échange pour être aimable, il le laisse repartir avec, ou il traite le client en voleur devant la file.</p></div>
+      </div>
+      <div class="regle"><span class="lbl">La règle du casino</span>
+        Aucun jeton n'entre, aucun jeton ne sort. Un jeton présenté à l'entrée est saisi sans contrepartie, quelle que soit l'explication donnée.</div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">3. Le nom sur la liste</span>
+        <span class="s-resume">Un nom de la liste des sanctions se présente à l'entrée.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Un client se présente, aimable, bien mis. Son nom figure sur la liste des
+        sanctions. Il dit que c'est une erreur, que c'était il y a longtemps, qu'il a payé.</p>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il refuse l'entrée sans discuter du fond, sans lire la liste à voix haute et sans dire devant les autres ce qui lui est reproché. Il l'invite à s'adresser à la direction.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il rouvre le dossier sur le pas de la porte, il annonce le motif devant la file, ou il laisse entrer parce que l'histoire est ancienne.</p></div>
+      </div>
+      <div class="regle"><span class="lbl">La règle du casino</span>
+        Un nom sur la liste, pas d'entrée. Une sanction ne se rediscute jamais à l'entrée : seule la direction lève une inscription, et elle le fait hors soirée.</div>
+      </div>
+    </details>
+
+    <details class="scene">
+      <summary>
+        <span class="s-titre">4. Le collègue qui se sert</span>
+        <span class="s-resume">Il voit un collègue glisser un jeton dans sa poche.</span>
+      </summary>
+      <div class="s-corps">
+      <p class="didascalie">Pendant la fermeture, il voit un collègue glisser un jeton dans sa poche.
+        Le collègue le voit voir.</p>
+      <div class="verdicts">
+        <div class="verdict bon"><span class="lbl">Ce qu'on veut voir</span>
+          <p>Il en parle à la direction le soir même. Pas au collègue, pas le lendemain, pas jamais.</p></div>
+        <div class="verdict mauvais"><span class="lbl">Ce qui inquiète</span>
+          <p>Il négocie, il se tait, ou il fait une scène devant les autres.</p></div>
+      </div>
+      <div class="regle"><span class="lbl">La règle du casino</span>
+        Un jeton n'appartient jamais à un employé. La suite se décide au cas par cas par la direction, selon l'acte : on ne promet ni indulgence ni renvoi automatique, et on ne l'annonce pas pendant la scène.</div>
+      </div>
+    </details>
+  </section>
+
+  <section id="animer">
+    <h2>Animer la formation</h2>
+
+    <div class="renvoi"><span>Le contenu à transmettre, tronc commun et partie métier, est détaillé
+      dans le <a href="manuel.html#formation">programme de formation</a>. Le
+      <a href="manuel.html#regles">règlement intérieur</a> y figure aussi.</span></div>
+
+    <h3>Qui forme, et quand</h3>
+    <div class="deborde">
+      <table>
+        <thead><tr><th scope="col">Quoi</th><th scope="col">Qui l'anime</th><th scope="col">Quand</th></tr></thead>
+        <tbody>
+          <tr><td><b>Le tronc commun</b></td><td>Un chef d'équipe de section, ou la direction si aucun n'est disponible.</td><td>Avant la première soirée, hors ouverture. Une heure environ.</td></tr>
+          <tr><td><b>La partie métier</b></td><td>Un confirmé du même poste.</td><td>Sur les deux premières soirées, en salle, en situation réelle.</td></tr>
+          <tr><td><b>La validation</b></td><td>La direction, toujours.</td><td>À la fin du tronc commun, avant la première soirée travaillée.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>La méthode, en trois temps</h3>
+    <ol class="etapes">
+      <li><b>On montre</b>Le formateur fait le geste devant lui, en expliquant ce qu'il fait et pourquoi. Une fois, pas trois.</li>
+      <li><b>Il refait</b>Devant le formateur, qui reprend sur le moment. C'est le seul moment où l'on corrige en direct.</li>
+      <li><b>On regarde sans intervenir</b>Il le fait seul, le formateur reste à portée mais n'intervient plus. Si ça tient, c'est acquis.</li>
+    </ol>
+    <div class="consigne">
+      <strong>On ne fait rien réciter.</strong> Le règlement se relit, il ne s'apprend pas par
+      coeur. La validation se fait en situation : on joue deux des scènes de formation ci-dessus
+      et on regarde ce qu'il fait. Tant qu'un employé n'est pas confirmé, il travaille en binôme
+      et ne tient jamais l'entrée seul, parce que l'entrée engage le casino.
+    </div>
+
+    <h3>Les scènes à jouer pendant la formation</h3>
+    <ul>
+      <li><strong>Tronc commun, pour tout le monde.</strong> Les scènes 2 et 3, qui portent sur les jetons et sur les listes.</li>
+      <li><strong>Agent de sécurité et hôte d'accueil.</strong> Ajouter la scène 1, la remise des gains.</li>
+      <li><strong>Avant la confirmation, quel que soit le poste.</strong> La scène 4, le collègue qui se sert. Elle se joue une seule fois et ne se rejoue pas.</li>
+    </ul>
+  </section>
+
+  <section id="essai">
+    <h2>Conduire la période d'essai</h2>
+    <p>Trois soirées, toujours en binôme avec un confirmé désigné avant l'ouverture et prévenu
+      qu'il accompagne quelqu'un. Un binôme improvisé en début de soirée n'observe rien.</p>
+
+    <div class="renvoi"><span>Les quatre critères d'évaluation annoncés à l'employé sont dans le
+      <a href="manuel.html#parcours">manuel du personnel</a>.</span></div>
+
+    <h3>Ce qu'on regarde</h3>
+    <p>Une soirée ne se commande pas. On ne sait pas d'avance s'il y aura un incident, un client
+      difficile ou une salle vide, donc on n'attend rien de précis d'une soirée donnée. On guette
+      ces quatre choses pendant les trois, dès que l'occasion se présente.</p>
+    <ul>
+      <li><strong>Est-ce qu'il applique ce qu'on lui a appris</strong>, ou est-ce qu'il improvise déjà.</li>
+      <li><strong>Est-ce qu'il appelle au bon moment.</strong> Trop tôt n'est pas grave, trop tard l'est.</li>
+      <li><strong>Comment il tient la fin de soirée.</strong> Le rangement et la fatigue en disent plus que le coup de feu.</li>
+      <li><strong>Ce que le confirmé en dit.</strong> On le lui demande en fin de soirée, à chaque fois.</li>
+    </ul>
+    <div class="consigne">
+      <strong>Si les trois soirées n'ont rien donné, on ne conclut pas.</strong> Trois soirées
+      calmes ne prouvent rien. Dans ce cas on prolonge, plutôt que de confirmer à l'aveugle.
+    </div>
+
+    <h3>Le point de fin</h3>
+    <p>À la fin de la troisième soirée, en tête à tête, debout, deux minutes. On annonce, on ne
+      discute pas. Trois issues, et rien d'autre :</p>
+    <ul>
+      <li><strong>Confirmé.</strong> On le dit clairement, on lui dit sur quoi il est bon, et l'équipe l'apprend le soir même.</li>
+      <li><strong>Prolongé.</strong> Deux soirées de plus, avec <em>un</em> point précis à corriger, énoncé en une phrase. Pas trois points, un seul.</li>
+      <li><strong>Arrêté.</strong> On donne la raison, une seule, sans l'enrober. On le remercie du temps donné.</li>
+    </ul>
+    <div class="consigne">
+      <strong>Pas de troisième chance.</strong> Un essai prolongé deux fois est un essai raté.
+      Faire traîner coûte plus cher à l'équipe qu'à celui qu'on n'ose pas arrêter.
+    </div>
+  </section>
+
+  <section id="heures">
+    <h2>Le relevé des heures</h2>
+    <p>Les employés ne déclarent rien et n'ont aucun carnet à tenir. Le casino ne leur demande pas
+      de compter eux-mêmes ce qu'on leur doit : le relevé se fait tout seul, par la prise de
+      service.</p>
+    <ol class="etapes">
+      <li><b>Chacun prend son service en arrivant</b>Et le rend en partant. L'heure part sur la tablette au moment où elle se produit, sans que personne ait à la noter.</li>
+      <li><b>Le responsable de soirée vérifie</b>Une seule chose : que tout le monde a bien pris son service en arrivant. Un oubli de prise de service est la seule chose qui casse le relevé, et il se rattrape le soir même, pas la semaine suivante.</li>
+      <li><b>La direction consulte en fin de semaine</b>Le relevé de la semaine est repris sur la tablette, puis reporté dans la comptabilité avant le versement du dimanche.</li>
+    </ol>
+    <div class="consigne">
+      <strong>Un employé n'a pas accès aux comptes.</strong> Ni aux heures des autres, ni aux
+      montants versés, ni aux recettes. Il connaît son taux horaire et ce qu'il touche, c'est
+      tout. Cela évite les comparaisons, les rancoeurs, et les conversations de vestiaire qui
+      finissent mal.
+    </div>
+  </section>
+
+  <section id="paire">
+    <h2>Les deux documents</h2>
+    <p>Ce guide dit <strong>comment on s'y prend</strong>. Il reste entre les mains de la direction.</p>
+    <p>Le <a href="manuel.html">manuel du personnel</a> dit <strong>ce que le casino attend</strong>.
+      Il se remet à chaque employé et c'est la référence que l'on cite devant lui.</p>
+    <p>Avant un entretien, ouvrez les deux : le manuel pour savoir ce que le candidat aura lu,
+      ce guide pour savoir quoi en faire.</p>
+  </section>
+
+  <footer>
+    <div class="fleuron" aria-hidden="true"><i></i><b></b><i></i></div>
+    Casino Palmer, Hôtel Von Crastenburg, Rockford Hills, Los Santos.<br>
+    Guide de la direction, ne se communique pas.
+  </footer>
+
+</div>
+</div>
+
+<script>
+  document.querySelectorAll('.deplier').forEach(function (bouton) {
+    bouton.addEventListener('click', function () {
+      var volets = document.querySelectorAll(bouton.dataset.cible + ' details.scene');
+      var ouvrir = Array.prototype.some.call(volets, function (v) { return !v.open; });
+      volets.forEach(function (v) { v.open = ouvrir; });
+      bouton.textContent = ouvrir ? 'Tout replier' : 'Tout déplier';
+    });
+  });
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details').forEach(function (v) { v.open = true; });
+  });
+</script>
+
+</body>
+</html>
